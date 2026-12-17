@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Баланс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-row">
+      <a href="/" class="logo">Баланс</a>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="summary-block">
+      <div class="summary-top">
+        <div>
+          <div class="muted-label">Остаток на счёте</div>
+          <div class="balance-value" id="balance-total">0 ₽</div>
+        </div>
+        <div class="summary-stats">
+          <div class="stat-pill">
+            <span class="stat-label">Доходы</span>
+            <span class="stat-num income" id="income-total">0 ₽</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Расходы</span>
+            <span class="stat-num expense" id="expense-total">0 ₽</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="breakdown-wrap" id="breakdown-section">
+        <div class="breakdown-bar" id="breakdown-bar"></div>
+        <div class="breakdown-legend" id="breakdown-list"></div>
+      </div>
+    </section>
+
+    <section class="card" id="form-panel">
+      <div class="card-head">
+        <h2 id="form-title">Добавить операцию</h2>
+        <div class="type-switch" role="group" aria-label="Тип операции">
+          <button type="button" class="switch-btn active" data-tx-type="expense">Расход</button>
+          <button type="button" class="switch-btn" data-tx-type="income">Доход</button>
+        </div>
+      </div>
+
+      <div class="alert hidden" id="form-alert"></div>
+
+      <form id="tx-form" class="tx-form" novalidate>
+        <input type="hidden" id="tx-id">
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="tx-amount" class="field-label">Сумма, ₽</label>
+            <input type="number" id="tx-amount" class="input" step="0.01" min="0.01" placeholder="1250" required>
+            <div class="field-error" id="err-amount"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="tx-category" class="field-label">Категория</label>
+            <select id="tx-category" class="select" required></select>
+          </div>
+
+          <div class="field-group">
+            <label for="tx-date" class="field-label">Дата</label>
+            <input type="text" id="tx-date" class="input" placeholder="ДД.ММ.ГГГГ" maxlength="10" required>
+            <div class="field-error" id="err-date"></div>
+          </div>
+        </div>
+
+        <div class="form-row-bottom">
+          <div class="field-group grow">
+            <label for="tx-desc" class="field-label">Примечание</label>
+            <input type="text" id="tx-desc" class="input" maxlength="140">
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="form-submit-btn">Добавить</button>
+            <button type="button" class="btn-secondary hidden" id="form-cancel-btn">Отмена</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Операции</h2>
+        <div class="type-tabs" id="type-tabs">
+          <button type="button" class="tab-btn active" data-type="all">Все</button>
+          <button type="button" class="tab-btn" data-type="expense">Расходы</button>
+          <button type="button" class="tab-btn" data-type="income">Доходы</button>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <input type="text" id="filter-search" class="input" aria-label="Поиск по операциям" placeholder="Найти по описанию или категории">
+        <select id="filter-category" class="select filter-cat" aria-label="Фильтр по категории">
+          <option value="all">Все категории</option>
+        </select>
+      </div>
+
+      <div class="tx-list" id="tx-list">
+        <div class="empty-state">Загрузка...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Баланс, 2026</div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
